@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aethel by silvia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fff8e1;
+      --gold: #c9952b;
+      --gold-light: #e6c77a;
+      --dark: #2f2f35;
+      --darker: #232328;
+      --text: #4a4333;
+      --white: #ffffff;
+      --error: #b3261e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    [id] {
+      scroll-margin-top: 90px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ===== NAVBAR ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--dark);
+      color: var(--white);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.9rem;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+
+    .brand-slogan {
+      font-size: 0.72rem;
+      color: #ddd;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 1.4rem;
+      padding: 4px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      display: block;
+      color: var(--white);
+      text-decoration: none;
+      padding: 10px 16px;
+      font-size: 0.93rem;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav ul li a:hover {
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    /* Dropdown Produk */
+    .submenu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 190px;
+      background: var(--darker);
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      padding: 6px 0;
+      z-index: 1001;
+    }
+
+    .submenu li a {
+      padding: 10px 18px;
+      border-radius: 0;
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 769px) {
+      .dropdown:hover > .submenu {
+        display: block;
+      }
+    }
+
+    /* Mobile Nav */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+        background: var(--darker);
+      }
+
+      nav.open {
+        display: block;
+      }
+
+      .nav-wrap {
+        flex-wrap: wrap;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 0;
+      }
+
+      .submenu {
+        position: static;
+        box-shadow: none;
+        border-radius: 0;
+        background: #38383f;
+        padding-left: 16px;
+      }
+
+      .dropdown.open > .submenu {
+        display: block;
+      }
+    }
+
+    /* ===== HERO (HOME) ===== */
+    .hero {
+      text-align: center;
+      padding: 90px 20px;
+      background: linear-gradient(135deg, #fff8e1 0%, #f5e2aa 100%);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .hero h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.8rem, 6vw, 4rem);
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--white);
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    /* ===== SECTION UMUM ===== */
+    section.content {
+      padding: 64px 20px;
+    }
+
+    section.content:nth-of-type(even) {
+      background: #fffdf5;
+    }
+
+    section.content h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      color: var(--dark);
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    section.content h2::after {
+      content: "";
+      display: block;
+      width: 75px;
+      height: 3px;
+      background: var(--gold);
+      margin: 8px auto 0;
+      border-radius: 2px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(120, 90, 20, 0.1);
+      padding: 24px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .card h3 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.85rem;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      display: block;
+      background: #f3ebd3;
+    }
+
+    .card ul {
+      padding-left: 20px;
+    }
+
+    .card li + li {
+      margin-top: 6px;
+    }
+
+    /* Tabel Profil */
+    .profil-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .profil-table td {
+      padding: 8px 6px;
+      border-bottom: 1px dashed #e0cfa0;
+      font-size: 0.92rem;
+      vertical-align: top;
+    }
+
+    .profil-table td:first-child {
+      font-weight: 600;
+      width: 40%;
+      color: var(--dark);
+    }
+
+    /* Harga & Badge */
+    .harga {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: 12px;
+    }
+
+    .tag-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: #fff5d6;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    /* ===== CONTACT FORM ===== */
+    .form-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 32px 26px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(120, 90, 20, 0.12);
+      border-top: 4px solid var(--gold);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #d9c9a0;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fffdf7;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .form-group input.invalid,
+    .form-group textarea.invalid {
+      border-color: var(--error);
+    }
+
+    .error {
+      color: var(--error);
+      font-size: 0.82rem;
+      margin-top: 4px;
+    }
+
+    .success {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: 1px solid #a5d6a7;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    .contact-info {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.93rem;
+    }
+
+    .contact-info a {
+      color: var(--gold);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark);
+      color: #ddd;
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 0.9rem;
+    }
+
+    footer .brand-name {
+      font-size: 2rem;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER & MENU ===== -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#home" class="brand">
+        <span class="brand-name">Aethel by silvia</span>
+        <span class="brand-slogan">Barang bagus pastinya di Aethel</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Buka menu">&#9776;</button>
+
+      <nav id="main-nav">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li class="dropdown">
+            <a href="#produk" class="dropdown-toggle">Produk &#9662;</a>
+            <ul class="submenu">
+              <li><a href="#submenu1">Sub Menu 1</a></li>
+              <li><a href="#submenu2">Sub Menu 2</a></li>
+              <li><a href="#promo">Promo</a></li>
+            </ul>
+          </li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HOME ===== -->
+  <section id="home" class="hero">
+    <h1>Aethel by silvia</h1>
+    <p>Barang bagus pastinya di Aethel</p>
+    <a href="#produk" class="btn">Lihat Produk</a>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="content">
+    <div class="container">
+      <h2>About Us</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Visi</h3>
+          <p>Menciptakan produk dan barang yang berkualitas, stylish, dan nyaman digunakan oleh banyak masyarakat, serta memberikan nilai positif pada pelanggan yang berbelanja di toko fashion kami.</p>
+        </div>
+
+        <div class="card">
+          <h3>Misi</h3>
+          <ul>
+            <li>Menghadirkan produk fashion yang mengikuti perkembangan zaman tanpa mengurangi kualitas.</li>
+            <li>Menawarkan desain yang stylish, relevan, dan nyaman dipakai.</li>
+            <li>Memberikan pelayanan yang ramah dan amanah kepada setiap pelanggan.</li>
+            <li>Terus berinovasi untuk memenuhi ekspektasi pelanggan.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Profil Pemilik</h3>
+          <img src="Foto.jpg" alt="Foto pemilik Aethel">
+          <table class="profil-table">
+            <tr><td>Nama</td><td>Silvia Anggraini</td></tr>
+            <tr><td>Program Studi</td><td>S1 Manajemen</td></tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>Profil Perusahaan</h3>
+          <table class="profil-table">
+            <tr><td>Nama</td><td>Aethel by silvia_</td></tr>
+            <tr><td>Jenis</td><td>Retail Fashion &amp; Pakaian Jadi</td></tr>
+            <tr><td>Alamat</td><td>Kentungan, Condongcatur, Kec. Depok, Sleman, DIY 55281</td></tr>
+            <tr><td>No. Telp</td><td>082256361720</td></tr>
+            <tr><td>Email</td><td>silviaanggrainisilvia94@gmail.com</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUK (SUB MENU 1 & SUB MENU 2) ===== -->
+  <section id="produk" class="content">
+    <div class="container">
+      <h2>Produk Kami</h2>
+      <div class="grid">
+        <div class="card" id="submenu1">
+          <span class="tag-label">Sub Menu 1</span>
+          <img src="Produk1.jpg" alt="Kemeja Linen Aethel">
+          <h3>Kemeja Linen Aethel</h3>
+          <ul>
+            <li>Bahan: Linen</li>
+            <li>Ukuran: M, L, XL</li>
+            <li>Warna: Krem, Hitam</li>
+          </ul>
+          <p class="harga">Rp 200.000</p>
+        </div>
+
+        <div class="card" id="submenu2">
+          <span class="tag-label">Sub Menu 2</span>
+          <img src="Produk2.jpg" alt="Kemeja Dan Atasan Aethel">
+          <h3>Kemeja Dan Atasan Aethel</h3>
+          <ul>
+            <li>Bahan: Linen</li>
+            <li>Ukuran: M, L, XL</li>
+            <li>Warna: Krem, Hitam, Putih</li>
+          </ul>
+          <p class="harga">Rp 350.000</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROMO ===== -->
+  <section id="promo" class="content">
+    <div class="container">
+      <h2>Paket Promo</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="tag-label">24–31 Desember 2026</span>
+          <h3>Diskon Akhir Tahun 20%</h3>
+          <p><strong>Berlaku untuk:</strong> Semua kemeja linen Aethel</p>
+          <p><strong>Syarat:</strong> Minimal pembelian 2 pcs</p>
+          <p class="harga">Potongan 20%</p>
+        </div>
+
+        <div class="card">
+          <span class="tag-label">1–31 Januari 2027</span>
+          <h3>Promo Kode Teman</h3>
+          <p><strong>Kode:</strong> AETHEL50</p>
+          <p>Gunakan kode voucher saat pemesanan untuk potongan langsung.</p>
+          <p class="harga">Potongan Rp 50.000</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWS ===== -->
+  <section id="news" class="content">
+    <div class="container">
+      <h2>News</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="tag-label">23 Desember 2026</span>
+          <h3>Koleksi Baru Telah Hadir</h3>
+          <p>Kemeja linen dengan warna baru kini sudah tersedia di toko dan website.</p>
+        </article>
+
+        <article class="card">
+          <span class="tag-label">20 Desember 2026</span>
+          <h3>Jadwal Libur Tahun Baru</h3>
+          <p>Toko akan tutup pada 1 Januari 2027. Pesanan tetap diproses setelah libur.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT US ===== -->
+  <section id="contact" class="content">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <form class="form-wrap" id="contact-form" novalidate>
+        <div class="form-group">
+          <label for="nama">Nama Lengkap *</label>
+          <input type="text" id="nama" placeholder="Masukkan nama Anda">
+          <div class="error" id="nama-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" placeholder="contoh@email.com">
+          <div class="error" id="email-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="telepon">No. Telepon (opsional)</label>
+          <input type="tel" id="telepon" placeholder="08xxxxxxxxxx">
+          <div class="error" id="telepon-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="pesan">Pesan *</label>
+          <textarea id="pesan" rows="4" placeholder="Tulis pesan Anda (minimal 10 karakter)"></textarea>
+          <div class="error" id="pesan-error"></div>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%;">Kirim Pesan</button>
+        <div class="success" id="success-msg">Terima kasih! Pesan Anda berhasil dikirim.</div>
+      </form>
+
+      <div class="contact-info">
+        <p>Telepon/WA: <a href="tel:082256361720">082256361720</a></p>
+        <p>Email: <a href="mailto:silviaanggrainisilvia94@gmail.com">silviaanggrainisilvia94@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <span class="brand-name">Aethel by silvia</span>
+    <p>Barang bagus pastinya di Aethel</p>
+    <p>Kentungan, Condongcatur, Kec. Depok, Kabupaten Sleman, DIY 55281</p>
+    <p style="margin-top: 8px;">&copy; 2026 Aethel by silvia_. Semua hak dilindungi.</p>
+  </footer>
+
+  <script>
+    // Buka/tutup menu mobile
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.getElementById("main-nav");
+
+    menuToggle.addEventListener("click", function () {
+      mainNav.classList.toggle("open");
+    });
+
+    // Buka/tutup dropdown Produk di layar HP
+    document.querySelectorAll(".dropdown-toggle").forEach(function (toggle) {
+      toggle.addEventListener("click", function (e) {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          toggle.parentElement.classList.toggle("open");
+        }
+      });
+    });
+
+    // Tutup menu mobile setelah klik link tujuan
+    document.querySelectorAll("nav a:not(.dropdown-toggle)").forEach(function (link) {
+      link.addEventListener("click", function () {
+        mainNav.classList.remove("open");
+      });
+    });
+
+    // Validasi form Contact Us
+    const form = document.getElementById("contact-form");
+    const successMsg = document.getElementById("success-msg");
+
+    function showError(id, msg) {
+      document.getElementById(id).classList.add("invalid");
+      document.getElementById(id + "-error").textContent = msg;
+    }
+
+    function clearErrors() {
+      ["nama", "email", "telepon", "pesan"].forEach(function (id) {
+        document.getElementById(id).classList.remove("invalid");
+        document.getElementById(id + "-error").textContent = "";
+      });
+      successMsg.style.display = "none";
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      clearErrors();
+
+      const nama = document.getElementById("nama").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const telepon = document.getElementById("telepon").value.trim();
+      const pesan = document.getElementById("pesan").value.trim();
+      let valid = true;
+
+      if (nama.length < 3) {
+        showError("nama", "Nama minimal 3 karakter.");
+        valid = false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError("email", "Masukkan alamat email yang valid.");
+        valid = false;
+      }
+      if (telepon !== "" && !/^[0-9+\-\s]{8,15}$/.test(telepon)) {
+        showError("telepon", "Nomor telepon tidak valid (8–15 digit).");
+        valid = false;
+      }
+      if (pesan.length < 10) {
+        showError("pesan", "Pesan minimal 10 karakter.");
+        valid = false;
+      }
+
+      if (valid) {
+        successMsg.style.display = "block";
+        form.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
